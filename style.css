@@ -85,6 +85,10 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
+button {
+    color: var(--black-color);
+}
+
 .center {
     display: flex;
     align-items: center;
