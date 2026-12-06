@@ -1,21 +1,4 @@
-/* 
-   1. GLOBAL         fonts, variables, reset, utilities
-   2. HEADER         announcement strip, navbar, sidebar menu
-   3. HERO           first screen
-   4. HOW IT WORKS   the 3 steps
-   5. MENU           category tabs, food cards, perks bar
-   6. DELIVERY       banner, map, village picker, contact buttons
-   7. CONTACT        opening hours, social links
-   8. FOOTER         links, newsletter, copyright
-   9. CART DRAWER    cart panel and toast message (used by cart.js)
-
-   Breakpoints: ≥ 580px, ≥ 768px, ≥ 1046px, ≥ 1224px
-   Colors and font sizes live in :root (section 1) */
-
-
-/* ==========================================================================
-   1. GLOBAL — fonts, variables, reset, utilities
-   ========================================================================== */
+/* 1- GLOBAL */
 
 /* fonts */
 @font-face {
@@ -153,9 +136,7 @@ textarea:-webkit-autofill {
 }
 
 
-/* ==========================================================================
-   2. HEADER — announcement strip, navbar, sidebar menu
-   ========================================================================== */
+/*2- HEADER */
 
 .order-laptop {
     display: none;
@@ -673,9 +654,7 @@ nav button svg {
 }
 
 
-/* ==========================================================================
-   3. HERO — first screen
-   ========================================================================== */
+/* 3- HERO */
 
 main .hero {
     margin-top: 6.5rem;
@@ -961,9 +940,7 @@ main .hero .hero-icons a:active span {
 }
 
 
-/* ==========================================================================
-   4. HOW IT WORKS — the 3 steps
-   ========================================================================== */
+/*4- HOW IT WORKS */
 
 main .how-it-works {
     margin-block: 5rem 13rem;
@@ -1036,7 +1013,6 @@ main .how-it-works .steps img:first-of-type {
 
 main .how-it-works .steps img:nth-last-of-type(2) {
     width: 4rem;
-    left: 6.4rem;
     bottom: -4rem;
 }
 
@@ -1084,12 +1060,14 @@ main .how-it-works .steps div button:active {
         width: 17%;
         bottom: -10rem;
         left: 36vw;
+        z-index: -2;
     }
 
     main .how-it-works .steps img:first-of-type {
         left: 5vw;
         bottom: -10rem;
         width: 19%;
+        z-index: -2;
     }
 
     main .how-it-works .steps img:last-of-type {
@@ -1112,9 +1090,7 @@ main .how-it-works .steps div button:active {
 }
 
 
-/* ==========================================================================
-   5. MENU — category tabs, food cards, perks bar
-   ========================================================================== */
+/* 5- MENU  */
 
 main .our-menu {
     background-color: var(--main-color);
@@ -1544,9 +1520,7 @@ main .our-menu {
 }
 
 
-/* ==========================================================================
-   6. DELIVERY — banner, map, village picker, contact buttons
-   ========================================================================== */
+/* 6- DELIVERY*/
 
 main .delivery {
     margin-block-end: 5rem;
@@ -1562,33 +1536,6 @@ main .delivery .delivery-guy {
     background-repeat: no-repeat;
     background-position: right bottom;
     position: relative;
-}
-
-main .delivery .delivery-guy .dots {
-    width: .7rem;
-    height: .7rem;
-    background-color: #eee1bba6;
-    box-shadow:
-        /* row 1 */
-        -30px 0 0 0 #eee1bb10, -15px 0 0 0 #eee1bb20, 0 0 0 0 #eee1bb30, 15px 0 0 0 #eee1bb50, 30px 0 0 0 #eee1bb70, 45px 0 0 0 #eee1bb50, 60px 0 0 0 #eee1bb30, 75px 0 0 0 #eee1bb20, 90px 0 0 0 #eee1bb10,
-        /* row 2 */
-        -30px 15px 0 0 #eee1bb20, -15px 15px 0 0 #eee1bb40, 0 15px 0 0 #eee1bb50, 15px 15px 0 0 #eee1bb80, 30px 15px 0 0 #eee1bb95, 45px 15px 0 0 #eee1bb80, 60px 15px 0 0 #eee1bb50, 75px 15px 0 0 #eee1bb40, 90px 15px 0 0 #eee1bb20,
-        /* row 3 */
-        -30px 30px 0 0 #eee1bb30, -15px 30px 0 0 #eee1bb60, 0 30px 0 0 #eee1bb70, 15px 30px 0 0 #eee1bb95, 30px 30px 0 0 #eee1bba6, 45px 30px 0 0 #eee1bb95, 60px 30px 0 0 #eee1bb70, 75px 30px 0 0 #eee1bb60, 90px 30px 0 0 #eee1bb30,
-        /* row 4 */
-        -30px 45px 0 0 #eee1bb20, -15px 45px 0 0 #eee1bb40, 0 45px 0 0 #eee1bb50, 15px 45px 0 0 #eee1bb80, 30px 45px 0 0 #eee1bb95, 45px 45px 0 0 #eee1bb80, 60px 45px 0 0 #eee1bb50, 75px 45px 0 0 #eee1bb40, 90px 45px 0 0 #eee1bb20,
-        /* row 5 */
-        -30px 60px 0 0 #eee1bb10, -15px 60px 0 0 #eee1bb20, 0 60px 0 0 #eee1bb30, 15px 60px 0 0 #eee1bb50, 30px 60px 0 0 #eee1bb70, 45px 60px 0 0 #eee1bb50, 60px 60px 0 0 #eee1bb30, 75px 60px 0 0 #eee1bb20, 90px 60px 0 0 #eee1bb10,
-        /* row 6 */
-        -30px 75px 0 0 #eee1bb08, -15px 75px 0 0 #eee1bb10, 0 75px 0 0 #eee1bb20, 15px 75px 0 0 #eee1bb35, 30px 75px 0 0 #eee1bb45, 45px 75px 0 0 #eee1bb35, 60px 75px 0 0 #eee1bb20, 75px 75px 0 0 #eee1bb10, 90px 75px 0 0 #eee1bb08,
-        /* row 7 */
-        -30px 90px 0 0 #eee1bb05, -15px 90px 0 0 #eee1bb08, 0 90px 0 0 #eee1bb10, 15px 90px 0 0 #eee1bb20, 30px 90px 0 0 #eee1bb30, 45px 90px 0 0 #eee1bb20, 60px 90px 0 0 #eee1bb10, 75px 90px 0 0 #eee1bb08, 90px 90px 0 0 #eee1bb05,
-        /* row 8 */
-        -30px 105px 0 0 #eee1bb02, -15px 105px 0 0 #eee1bb05, 0 105px 0 0 #eee1bb08, 15px 105px 0 0 #eee1bb10, 30px 105px 0 0 #eee1bb15, 45px 105px 0 0 #eee1bb10, 60px 105px 0 0 #eee1bb08, 75px 105px 0 0 #eee1bb05, 90px 105px 0 0 #eee1bb02;
-    position: absolute;
-    border-radius: 50%;
-    top: .4rem;
-    left: 2rem;
 }
 
 main .delivery .delivery-guy .delivery-title {
@@ -1907,9 +1854,8 @@ main .delivery .contact-infos a:active {
 
     main .delivery .delivery-guy .subtitle {
         position: absolute;
-        bottom: 8px;
-        left: 50%;
-        transform: translateX(-50%);
+        bottom: 1rem;
+        left: 66%;
     }
 
     main .delivery .map {
@@ -1944,9 +1890,7 @@ main .delivery .contact-infos a:active {
 }
 
 
-/* ==========================================================================
-   7. CONTACT — opening hours, social links
-   ========================================================================== */
+/* 7- CONTACT  */
 
 .contact {
     padding-top: 17rem;
@@ -2168,9 +2112,7 @@ main .delivery .contact-infos a:active {
 }
 
 
-/* ==========================================================================
-   8. FOOTER — links, newsletter, copyright
-   ========================================================================== */
+/* 8- FOOTER*/
 
 footer {
     border-top: 2px solid var(--main-color);
@@ -2524,9 +2466,7 @@ footer .bottom p a:active::after {
 }
 
 
-/* ==========================================================================
-   9. CART DRAWER — cart panel and toast message (used by cart.js)
-   ========================================================================== */
+/* 9- CART DRAWER */
 
 .cart-overlay {
     position: fixed;
@@ -2721,7 +2661,10 @@ footer .bottom p a:active::after {
     position: fixed;
     left: 50%;
     bottom: 1.5rem;
-    transform: translate(-50%, 200%);
+    transform: translate(-50%, calc(100% + 2rem));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     background: var(--option-color);
     color: var(--white-color);
     border: 1px solid var(--secondary-color);
@@ -2729,12 +2672,15 @@ footer .bottom p a:active::after {
     border-radius: .6rem;
     font-size: .85rem;
     z-index: 40;
-    transition: transform .3s;
+    transition: transform .3s, opacity .3s, visibility 0s .3s;
     max-width: 90%;
 }
 
 .toast.show {
     transform: translate(-50%, 0);
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
 }
 
 .cart-send:active,
