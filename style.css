@@ -281,6 +281,10 @@ header .menu img {
     width: 11rem;
 }
 
+header .menu ul {
+    width:100%;
+}
+
 header .menu ul li {
     margin: .8rem auto;
     padding-inline: 1rem;
@@ -301,6 +305,10 @@ header .menu ul li svg path {
 
 header .menu svg {
     width: 1rem;
+}
+
+header .menu a[href="#contact"] svg {
+    transform: rotate(90deg);
 }
 
 header .menu p {
