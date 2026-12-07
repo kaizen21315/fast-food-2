@@ -2200,10 +2200,28 @@ footer .links button svg {
 footer .links button svg:last-of-type {
     position: absolute;
     right: .5rem;
+    transform: rotate(180deg);
+    transition: transform .35s ease;
+}
+
+footer .links .button.open button svg:last-of-type {
+    transform: rotate(0deg);
 }
 
 footer .links ul {
-    display: none;
+    display: block;               
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;         
+    transition: max-height .4s ease, opacity .25s ease, visibility 0s linear .4s;
+}
+
+footer .links .button.open ul {   /* replaces the old "display: block" rule */
+    max-height: 20rem;
+    opacity: 1;
+    visibility: visible;
+    transition: max-height .4s ease, opacity .3s ease .1s, visibility 0s;
 }
 
 footer .links ul li {
@@ -2463,10 +2481,14 @@ footer .bottom p a:active::after {
         font-size: var(--fs-description);
     }
 
-    footer .links ul {
-        display: block;
-        margin-top: 1rem;
-    }
+footer .links ul {
+    max-height: none;
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+    margin-top: 1rem;
+}
 
     footer .links ul li a {
         padding-inline-start: 0;
