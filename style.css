@@ -1276,7 +1276,7 @@ main .our-menu {
     background-color: var(--secondary-color);
     width: fit-content;
     padding: .1rem 2rem;
-    border-radius: .4rem;
+    border-radius: 8rem;
     font-size: var(--fs-nav-link);
 }
 
@@ -1290,12 +1290,13 @@ main .our-menu {
 }
 
 .menu-items .item .quantity div:first-of-type {
-    background-color: var(--main-color);
+    background-color: var(--black-color);
     margin-block: .4rem;
     border-radius: .4rem;
     display: flex;
     align-items: center;
-    gap: 3rem;
+    gap: 1rem;
+    border: 1px solid white;
 }
 
 .menu-items .item .quantity div:first-of-type button {
@@ -1315,6 +1316,14 @@ main .our-menu {
 
 .menu-items .item .quantity div:first-of-type svg {
     width: 1.7rem;
+}
+
+.menu-items .item .quantity div:first-of-type svg path{
+    stroke: var(--white-color);
+}
+
+.menu-items .item .quantity div:first-of-type svg circle{
+    display: none;
 }
 
 .menu-items .item .quantity p {
@@ -1400,7 +1409,7 @@ main .our-menu {
     min-width: 1.5rem;
     text-align: center;
     font-weight: 600;
-    color: var(--black-color);
+    color: var(--white-color);
 }
 
 /* hover: only on devices with a mouse */
