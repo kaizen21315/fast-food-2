@@ -24,17 +24,14 @@
      1. CONFIG + MENU
      ------------------------------------------------------------------------ */
   const CONFIG = {
-    whatsapp: '213XXXXXXXXX',        // TODO real number: digits only, country code, no "+"
-    phoneDisplay: '0X XX XX XX XX',  // TODO the number shown on the page
-    open: 11, close: 23,             // opening hours (24h clock)
+    whatsapp: '213XXXXXXXXX',
+    phoneDisplay: '0X XX XX XX XX',  
+    open: 11, close: 23,             
     currency: 'DA',
-    fees: {},                        // delivery fee per village, e.g. { 'ahrik': 100, 'houra': 150 }
-                                     // (keys = data-value of the .village-btn buttons in index.html)
-    defaultFee: null                 // number, or null = "à confirmer"
+    fees: {},                        
+    defaultFee: null                 
   };
 
-  // PLACEHOLDER MENU: replace names, prices and images (files live in ./Assets/pics/)
-  // cat must be: pack | hamburger | taco | sandwich | boisson (= the category tab without the final "s")
   const MENU = [
     { id: 'p1', cat: 'pack', name: 'HAMBURGER', count: 5, price: 1000, img: 'burger.png', extra: { img: 'coke.png', label: '1 LITRE' } },
     { id: 'p2', cat: 'pack', name: 'HAMBURGER', count: 3, price: 650, img: 'burger.png', extra: { img: 'coke.png', label: '1 LITRE' } },
@@ -47,9 +44,8 @@
   ];
 
 
-  /* ------------------------------------------------------------------------
-     2. HELPERS
-     ------------------------------------------------------------------------ */
+    //  2. HELPERS
+
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -72,8 +68,8 @@
     }
   };
 
-  let basket = store.get('bf-cart', {});     // { itemId: quantity }
-  let customer = store.get('bf-cust', {});   // { name, phone, addr, village }
+  let basket = store.get('bf-cart', {});
+  let customer = store.get('bf-cust', {});
 
   let toastTimer;
   function toast(message) {
@@ -85,9 +81,7 @@
   }
 
 
-  /* ------------------------------------------------------------------------
-     3. PAGE SETUP: one place (CONFIG) controls every phone / WhatsApp link
-     ------------------------------------------------------------------------ */
+    //  3. PAGE SETUP: one place (CONFIG) controls every phone / WhatsApp link
   $$('a[href*="wa.me"]').forEach(link => (link.href = `https://wa.me/${CONFIG.whatsapp}`));
   $$('a[href^="tel:"]').forEach(link => (link.href = 'tel:+' + CONFIG.whatsapp));
   $$('span, p').forEach(element => {
@@ -96,9 +90,7 @@
   });
 
 
-  /* ------------------------------------------------------------------------
-     4. CART DRAWER MARKUP (styles: section 9 of style.css)
-     ------------------------------------------------------------------------ */
+    //  4. CART DRAWER MARKUP (styles: section 9 of style.css)
   document.body.insertAdjacentHTML('beforeend', `
     <div class="cart-overlay"></div>
     <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" inert>
@@ -214,15 +206,16 @@
         <div class="vertical-line" aria-hidden="true"></div>
         <p>${item.extra.label}</p>
       </div>` : ''}
-      <div class="price"><p>${formatPrice(item.price)}</p></div>
-      <div class="quantity">
-        <p>Choisissez la quantité</p>
-        <div class="div">
-          <button type="button" data-act="dec" aria-label="Diminuer la quantité">${quantityIcon(false)}</button>
-          <span class="qty" aria-live="polite">1</span>
-          <button type="button" data-act="inc" aria-label="Augmenter la quantité">${quantityIcon(true)}</button>
-        </div>
-      </div>
+<div class="price-row">
+  <div class="price"><p>${formatPrice(item.price)}</p></div>
+  <div class="quantity">
+    <div class="div">
+      <button type="button" data-act="dec" aria-label="Diminuer la quantité">${quantityIcon(false)}</button>
+      <span class="qty" aria-live="polite">1</span>
+      <button type="button" data-act="inc" aria-label="Augmenter la quantité">${quantityIcon(true)}</button>
+    </div>
+  </div>
+</div>
       <button class="add" type="button" data-act="add" aria-label="Ajouter ${itemLabel(item)} à la commande">${CART_ICON}<p>Ajouter à la commande</p></button>
     </div>`;
 

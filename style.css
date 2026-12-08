@@ -1275,7 +1275,7 @@ main .our-menu {
 .menu-items .item .price {
     background-color: var(--secondary-color);
     width: fit-content;
-    padding: .1rem 2rem;
+    padding: .1rem 1rem;
     border-radius: 8rem;
     font-size: var(--fs-nav-link);
 }
@@ -1330,6 +1330,19 @@ main .our-menu {
     color: var(--main-color);
     margin-inline: auto;
     width: fit-content;
+}
+
+.menu-items .item .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-block: .6rem;
+}
+
+.menu-items .item .price-row .quantity,
+.menu-items .item .price-row .quantity div:first-of-type {
+    margin-block: 0;
 }
 
 .menu-items .item .add {
