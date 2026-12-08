@@ -1339,6 +1339,7 @@ main .our-menu {
     border-radius: 0.4rem;
     gap: .8rem;
     padding: .4rem 1rem;
+    border: none;
 }
 
 .menu-items .item .add svg {
