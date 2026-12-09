@@ -24,8 +24,8 @@
      1. CONFIG + MENU
      ------------------------------------------------------------------------ */
   const CONFIG = {
-    whatsapp: '213XXXXXXXXX',
-    phoneDisplay: '0X XX XX XX XX',  
+    whatsapp: '213557364078',
+    phoneDisplay: '+213 557 36 40 78',  
     open: 11, close: 23,             
     currency: 'DA',
     fees: {},                        
@@ -35,6 +35,10 @@
   const MENU = [
     { id: 'p1', cat: 'pack', name: 'HAMBURGER', count: 5, price: 1000, img: 'burger.png', extra: { img: 'coke.png', label: '1 LITRE' } },
     { id: 'p2', cat: 'pack', name: 'HAMBURGER', count: 3, price: 650, img: 'burger.png', extra: { img: 'coke.png', label: '1 LITRE' } },
+    { id: 'p3', cat: 'pack', name: 'HAMBURGER', count: 2, price: 450, img: 'burger.png', extra: { img: 'coke.png', label: '33 CL' } },
+    { id: 'p4', cat: 'pack', name: 'CHEESE BURGER', count: 4, price: 1100, img: 'burger.png', extra: { img: 'coke.png', label: '1 LITRE' } },
+    { id: 'p5', cat: 'pack', name: 'TACOS POULET', count: 2, price: 850, img: 'burger.png', extra: { img: 'coke.png', label: '1 LITRE' } },
+    { id: 'p6', cat: 'pack', name: 'SANDWICH POULET', count: 3, price: 900, img: 'burger.png', extra: { img: 'coke.png', label: '1 LITRE' } },
     { id: 'h1', cat: 'hamburger', name: 'HAMBURGER CLASSIQUE', price: 250, img: 'burger.png' },
     { id: 'h2', cat: 'hamburger', name: 'CHEESE BURGER', price: 300, img: 'burger.png' },
     { id: 't1', cat: 'taco', name: 'TACOS POULET', price: 400, img: 'burger.png' },
@@ -245,7 +249,7 @@
     else {
       addToBasket(card.dataset.id, current);
       qty.textContent = 1;
-      toast('Ajouté à la commande ✓');
+      toast('Ajouté à la commande');
     }
   });
 
@@ -379,17 +383,34 @@
 
 
   /* ------------------------------------------------------------------------
+     PHONE NUMBERS: accepts any country
+     returns the number in international form (+213557364078) or null if invalid
+       0557364078 / 05 57 36 40 78 / 213557364078 / +213 557364078 / +213 0557364078
+       +33 6 12 34 56 78 / 0033 6 12 34 56 78 / +1 (415) 555-2671 ...
+     a number WITHOUT a country code is read as Algerian (05 / 06 / 07)
+     ------------------------------------------------------------------------ */
+  function normalizePhone(raw) {
+    let p = raw.trim().replace(/[\s.\-()]/g, '');
+    if (p.startsWith('00')) p = '+' + p.slice(2);                 // 0033... -> +33...
+    if (/^0[567]\d{8}$/.test(p)) p = '+213' + p.slice(1);        // 0557364078 -> +213557364078
+    else if (/^213[567]\d{8}$/.test(p)) p = '+' + p;             // 213557364078 -> +213557364078
+    p = p.replace(/^\+2130/, '+213');                            // +213 0557... (extra zero)
+    if (p.startsWith('+213')) return /^\+213[567]\d{8}$/.test(p) ? p : null;   // Algeria: strict
+    return /^\+[1-9]\d{7,14}$/.test(p) ? p : null;               // anywhere else: 8 to 15 digits
+  }
+
+  /* ------------------------------------------------------------------------
      9. SEND THE ORDER TO WHATSAPP
      ------------------------------------------------------------------------ */
   form.addEventListener('submit', event => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(form));
     const errorBox = $('.cart-error');
-    const phone = data.phone.replace(/[\s.\-]/g, '');
+    const phone = normalizePhone(data.phone);
 
-    // validation (Algerian mobile numbers: 05 / 06 / 07, with 0, 213 or +213)
+    // validation (see normalizePhone above)
     if (data.name.trim().length < 2) return (errorBox.textContent = 'Entrez votre nom.');
-    if (!/^(0|\+?213)[567]\d{8}$/.test(phone)) return (errorBox.textContent = 'Numéro invalide. Exemple : 05 55 12 34 56.');
+    if (!phone) return (errorBox.textContent = 'Numéro invalide. Exemples : 0557 36 40 78 ou +33 6 12 34 56 78.');
     if (!data.village) return (errorBox.textContent = 'Choisissez votre village de livraison.');
     errorBox.textContent = '';
 
@@ -401,7 +422,7 @@
       '*Nouvelle commande — Bouzeguene Food*',
       '',
       `Client : ${data.name.trim()}`,
-      `Téléphone : ${data.phone.trim()}`,
+      `Téléphone : ${phone}`,
       `Zone : ${village.parentElement.label} — ${village.textContent}`,
       data.addr.trim() ? `Repère : ${data.addr.trim()}` : false,
       '',

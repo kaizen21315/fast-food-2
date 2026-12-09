@@ -1281,7 +1281,7 @@ main .our-menu {
 }
 
 .menu-items .item .price p {
-    font-size: var(--fs-nav-link);
+    font-size: 1rem;
     font-weight: 500;
 }
 
@@ -1292,7 +1292,7 @@ main .our-menu {
 .menu-items .item .quantity div:first-of-type {
     background-color: var(--black-color);
     margin-block: .4rem;
-    border-radius: .4rem;
+    border-radius: 4rem;
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -1315,7 +1315,7 @@ main .our-menu {
 }
 
 .menu-items .item .quantity div:first-of-type svg {
-    width: 1.7rem;
+    width: 1.4rem;
 }
 
 .menu-items .item .quantity div:first-of-type svg path{
@@ -1338,6 +1338,12 @@ main .our-menu {
     justify-content: center;
     gap: 1rem;
     margin-block: .6rem;
+}
+
+.menu-items .item .price-row div {
+    width: 7rem;
+    display: flex;
+    justify-content: center;
 }
 
 .menu-items .item .price-row .quantity,
@@ -1434,6 +1440,7 @@ main .our-menu {
     text-align: center;
     font-weight: 600;
     color: var(--white-color);
+    font-size: 1rem;
 }
 
 /* hover: only on devices with a mouse */
@@ -1446,12 +1453,14 @@ main .our-menu {
 
     .menu-items .item .quantity div:first-of-type button:hover {
         cursor: pointer;
-        background-color: #f0b505fa;
     }
+
+        .menu-items .item .quantity div:first-of-type button:active svg path{
+            stroke: var(--secondary-color);
+        }
 
     .menu-items .item .add:hover {
         cursor: pointer;
-        background-color: #f0b505fa;
     }
 }
 
@@ -1465,31 +1474,10 @@ main .our-menu {
     width: 40%;
 }
 
-.menu-items .item .quantity div:first-of-type button:active {
-    background-color: var(--second-step-background);
-}
-
-.menu-items .item .add:active {
-    background-color: var(--second-step-background);
-}
-
 /* ≥ 580px */
 @media (min-width: 580px) {
     .our-menu .menu-items {
         grid-template-columns: repeat(auto-fit, minmax(12rem, 17rem));
-    }
-
-    .menu-items .item:last-of-type {
-        grid-column: span 2;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        justify-items: center;
-        gap: .4rem;
-    }
-
-    .menu-items .item:last-of-type .burger-and-amount {
-        flex-direction: column;
-        grid-row: span 3;
     }
 
     .burger-and-amount .img-container {
@@ -2719,7 +2707,6 @@ footer .links ul {
     font: inherit;
     cursor: pointer;
 }
-
 .toast {
     position: fixed;
     left: 50%;
@@ -2728,14 +2715,18 @@ footer .links ul {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    background: var(--option-color);
+    background-color: var(--option-color);
+    background-image: linear-gradient(var(--secondary-color), var(--secondary-color));
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 0% 100%;
     color: var(--white-color);
     border: 1px solid var(--secondary-color);
     padding: .6rem 1rem;
     border-radius: .6rem;
     font-size: .85rem;
     z-index: 40;
-    transition: transform .3s, opacity .3s, visibility 0s .3s;
+    transition: transform .3s, opacity .3s, visibility 0s .3s, background-size 0s .3s;
     max-width: 90%;
 }
 
@@ -2743,7 +2734,8 @@ footer .links ul {
     transform: translate(-50%, 0);
     opacity: 1;
     visibility: visible;
-    transition-delay: 0s;
+    background-size: 100% 100%;
+    transition: transform .3s, opacity .3s, visibility 0s, background-size .8s ease .3s;
 }
 
 .cart-send:active,
